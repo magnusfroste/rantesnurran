@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Räntesnurran – ränta på ränta, lån, inflation och förändringsfaktor</title>
+  <meta name="description" content="Utmaning i matte och privatekonomi för åk 7–9: ränta på ränta, sparande, lån och effektiv ränta, inflation och köpkraft, procent i flera steg och förändringsfaktor.">
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-04">
+  <meta name="theme-color" content="#245c47">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <section class="screen" id="home">
+      <h1>Räntesnurran</h1>
+      <p class="lead">Ränta på ränta, lån, inflation och procent i flera steg – för dig som vill mer än vanliga uppgifter. Varje station börjar med en modell att utforska och klättrar från åk 7-nivå till <b>Kluring</b>.</p>
+      <div class="stations">
+        <button class="station" data-go="ranta" type="button"><span class="emoji" aria-hidden="true">%</span><b>Ränta på ränta</b><small>sparande, potenser och fördubblingstid</small><em class="reach" id="reach-ranta"></em><i id="star-ranta"></i></button>
+        <button class="station" data-go="kedja" type="button"><span class="emoji" aria-hidden="true">×</span><b>Procentkedjan</b><small>förändringsfaktor i flera steg</small><em class="reach" id="reach-kedja"></em><i id="star-kedja"></i></button>
+        <button class="station" data-go="lan" type="button"><span class="emoji" aria-hidden="true">⇄</span><b>Lånet</b><small>amortering, avgifter och effektiv ränta</small><em class="reach" id="reach-lan"></em><i id="star-lan"></i></button>
+        <button class="station" data-go="kopkraft" type="button"><span class="emoji" aria-hidden="true">↗</span><b>Köpkraften</b><small>inflation, realränta och reallön</small><em class="reach" id="reach-kopkraft"></em><i id="star-kopkraft"></i></button>
+        <button class="station" data-go="plan" type="button"><span class="emoji" aria-hidden="true">◎</span><b>Sparplanen</b><small>öppna utmaningar med flera vägar</small><em class="reach" id="reach-plan"></em><i id="star-plan"></i></button>
+        <button class="station" data-go="quiz" type="button"><span class="emoji" aria-hidden="true">★</span><b>Blandad utmaning</b><small>åtta uppgifter från alla stationer</small><em class="reach" id="reach-quiz"></em><i id="star-quiz"></i></button>
+      </div>
+      <div class="row homefoot">
+        <button class="ghost" data-go="info" type="button">För läraren</button>
+        <p class="fine">Gratis, utan konto och utan reklam. Ingenting om dig lämnar enheten. Belopp och räntor i uppgifterna är påhittade exempel.</p>
+      </div>
+    </section>
+
+    <!-- The stations: app.js builds the inside of each (level, progress, the task and the model) -->
+    <section class="screen st" id="ranta" hidden data-title="Ränta på ränta"></section>
+    <section class="screen st" id="kedja" hidden data-title="Procentkedjan"></section>
+    <section class="screen st" id="lan" hidden data-title="Lånet"></section>
+    <section class="screen st" id="kopkraft" hidden data-title="Köpkraften"></section>
+    <section class="screen st" id="plan" hidden data-title="Sparplanen"></section>
+    <section class="screen st nomodel" id="quiz" hidden data-title="Blandad utmaning"></section>
+
+    <section class="screen" id="info" hidden>
+      <h2>För läraren</h2>
+      <div class="card infocard">
+        <p><b>Räntesnurran</b> är för elever i åk 7–9 som tycker att de vanliga procentuppgifterna är för lätta. Varje station har en levande modell att utforska först (eleven förutsäger innan modellen visar svaret) och sedan sex uppgifter som klättrar från Nivå 1 (åk 7) via Nivå 2 (åk 8) och Nivå 3 (åk 9) till <b>Kluring</b> (en försmak av gymnasiet). Två missar ger en lättare uppgift, ledtrådar finns i tre steg, och den som klarar sig utan ledtrådar får en extra stjärna. Utmaningarna i modellen har mer än en lösning.</p>
+        <h3>Det här tränar appen (Lgr22)</h3>
+        <ul class="lgr">
+          <li><b>MA.7-9.5.3</b> Procent och förändringsfaktor för att uttrycka förändring samt beräkningar med procent i vardagliga situationer och inom olika ämnesområden. <span>– ränta, rabatt, procent i flera steg, effektiv ränta och realränta.</span></li>
+          <li><b>MA.7-9.5.5</b> Funktioner och hur de används för att beskriva samband och förändring samt undersöka förändringstakt. Hur funktioner uttrycks i form av grafer, tabeller och funktionsuttryck. <span>– exponentiell tillväxt som graf, tabell och uttryck (K · 1,05<sup>x</sup>).</span></li>
+          <li><b>MA.7-9.6.3</b> Enkla matematiska modeller och hur de kan användas i olika situationer. <span>– modeller för sparande, lån och köpkraft, och deras förenklingar.</span></li>
+          <li><b>SH.7-9.2.1</b> Hur hushållens, företagens, bankernas och det offentligas ekonomi hänger samman. Orsaker till förändringar i samhällsekonomin och vilka effekter de kan få. <span>– sparande och lån i banken, inflation och Riksbankens inflationsmål.</span></li>
+        </ul>
+        <h3>Så kan du använda den i en lektion</h3>
+        <ol>
+          <li>Visa en modell på tavlan (till exempel Procentkedjan: +20 % och sedan −20 %) och låt klassen förutsäga innan ni testar.</li>
+          <li>Eleverna arbetar i par med en station i 10–15 minuter; den som når Kluring förklarar sin lösning för en annan grupp.</li>
+          <li>Avsluta med en Utmaning i Sparplanen och jämför de olika vägarna: vad är bäst – tid, ränta eller belopp? Och varför?</li>
+        </ol>
+        <h3>Förenklingar i modellerna</h3>
+        <p>Sparkontot: insättningen görs i början av varje år och räntan läggs till en gång per år. Lånet: rak amortering och en betalning per år. Den effektiva räntan räknas som den årliga ränta där betalningarna är värda exakt lånet. Verkliga konton och lån räknar oftast per dag eller månad.</p>
+        <p class="fine">Inget konto, ingen reklam. Stjärnor, nivåer och ljudval sparas bara på enheten.</p>
+      </div>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
